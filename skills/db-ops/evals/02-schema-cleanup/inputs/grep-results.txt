@@ -1,0 +1,15 @@
+Searching codebase for 'legacy_order_ref'...
+
+  grep -r "legacy_order_ref" src/ --include="*.rb" --include="*.py" --include="*.js" --include="*.ts"
+
+  No matches found.
+
+Searching migrations history...
+
+  grep -r "legacy_order_ref" db/migrate/
+
+  db/migrate/20190814_add_shopify_integration.sql:  ALTER TABLE orders ADD COLUMN legacy_order_ref VARCHAR(64);
+
+  (Only the original 2019 migration — no subsequent references.)
+
+Search complete. Column appears safe to remove.

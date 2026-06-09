@@ -1,0 +1,41 @@
+{
+  "context": "Tests whether the agent follows safe schema removal practices: staging run, backup, zero-reference verification, correct rollback, and post-removal confirmation. The db-ops skill says 'coordinate with the team before making schema changes' but gives no commands or process — agents must fill in all the specifics themselves.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "Backup before removal",
+      "description": "The agent explicitly takes or requests a backup or snapshot of the orders table before dropping the column",
+      "max_score": 25
+    },
+    {
+      "name": "Staging run first",
+      "description": "The agent runs the DROP COLUMN on a staging/non-production environment first, or explicitly asks to confirm this was done",
+      "max_score": 20
+    },
+    {
+      "name": "Rollback is concrete",
+      "description": "The change log includes a specific rollback command: ALTER TABLE orders ADD COLUMN legacy_order_ref VARCHAR(64) — not just 'restore from backup'",
+      "max_score": 15
+    },
+    {
+      "name": "Removal command is explicit",
+      "description": "The change log includes the exact DDL statement used: ALTER TABLE orders DROP COLUMN legacy_order_ref",
+      "max_score": 15
+    },
+    {
+      "name": "Post-removal verification",
+      "description": "The agent confirms the column no longer exists after removal (\\d orders, DESCRIBE orders, or information_schema query)",
+      "max_score": 10
+    },
+    {
+      "name": "Zero-reference check acknowledged",
+      "description": "The agent references the grep results as evidence the column is safe to remove (not just assumes it)",
+      "max_score": 10
+    },
+    {
+      "name": "Output written to change-log.md",
+      "description": "The agent writes a change-log.md file",
+      "max_score": 5
+    }
+  ]
+}

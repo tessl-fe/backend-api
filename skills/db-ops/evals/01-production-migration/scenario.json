@@ -1,0 +1,1 @@
+{ "description": "Run a production schema migration safely", "include": ["./inputs"] }

@@ -1,0 +1,1 @@
+{ "description": "Remove a deprecated column from a production table", "include": ["./inputs"] }

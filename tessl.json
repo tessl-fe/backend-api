@@ -5,12 +5,20 @@
     "santosomar/general-secure-coding-agent-skills": {
       "version": "47d56bbc24dc4560c0afe546edbb34973da79391",
       "source": "https://github.com/santosomar/general-secure-coding-agent-skills",
-      "include": { "skills": ["code-review-assistant"] }
+      "include": {
+        "skills": [
+          "code-review-assistant"
+        ]
+      }
     },
     "Dilaz/security-review-skill": {
       "version": "d154bc31f36e81561a5712a53edd9e99114bb113",
       "source": "https://github.com/Dilaz/security-review-skill",
-      "include": { "skills": ["."] }
+      "include": {
+        "skills": [
+          "."
+        ]
+      }
     }
   }
 }
