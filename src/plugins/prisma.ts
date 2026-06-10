@@ -1,5 +1,5 @@
 import fp from 'fastify-plugin'
-import { FastifyPluginAsync } from 'fastify'
+import { FastifyInstance } from 'fastify'
 import { PrismaClient } from '@prisma/client'
 
 declare module 'fastify' {
@@ -12,11 +12,9 @@ interface Options {
   client?: PrismaClient
 }
 
-const prismaPlugin: FastifyPluginAsync<Options> = fp(async (app, opts) => {
+export default fp<Options>(async (app: FastifyInstance, opts: Options) => {
   const prisma = opts.client ?? new PrismaClient()
   await prisma.$connect()
   app.decorate('prisma', prisma)
   app.addHook('onClose', async () => { await prisma.$disconnect() })
 })
-
-export default prismaPlugin
