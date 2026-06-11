@@ -1,6 +1,6 @@
 {
   "name": "tessl-fe/db-ops",
-  "description": "database",
+  "description": "Use when reviewing a PR that touches the Prisma schema or migrations, running migrations in staging or production, or auditing schema changes for safety.",
   "skills": [
     "."
   ],
