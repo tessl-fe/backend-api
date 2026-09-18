@@ -43,6 +43,7 @@ const authRoutes: FastifyPluginAsync = async (app) => {
     if (!user || !await bcrypt.compare(password, user.passwordHash)) {
       return reply.status(401).send({ error: 'Invalid credentials' })
     }
+    await app.prisma.user.update({ where: { id: user.id }, data: { lastActiveAt: new Date() } })
     const accessToken = app.jwt.sign({ sub: user.id, email }, { expiresIn: '15m' })
     const refreshToken = randomBytes(32).toString('hex')
     await app.prisma.refreshToken.create({
