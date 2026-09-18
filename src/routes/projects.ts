@@ -1,3 +1,4 @@
+// ApiKey.label renamed to ApiKey.name — see migration 20260611_rename_apikey_label
 import { FastifyPluginAsync } from 'fastify'
 
 const projectsRoutes: FastifyPluginAsync = async (app) => {

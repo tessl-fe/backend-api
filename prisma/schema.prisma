@@ -31,7 +31,7 @@ model Project {
 model ApiKey {
   id        String   @id @default(cuid())
   key       String   @unique @default(cuid())
-  label     String   @default("")
+  name      String
   projectId String
   createdAt DateTime @default(now())
   project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
